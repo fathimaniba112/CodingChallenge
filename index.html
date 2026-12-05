@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina — Pure HTML & CSS Visual Anthology</title>
+    <style>
+        /* ==========================================================================
+           1. CSS Variables & Base Reset
+           ========================================================================== */
+        :root {
+            --color-bg: #f8fafc;
+            --color-surface: #ffffff;
+            --color-text-primary: #0f172a;
+            --color-text-secondary: #475569;
+            --color-text-muted: #94a3b8;
+            --color-border: #e2e8f0;
+            --color-accent: #0f172a;
+            --color-accent-hover: #334155;
+            --radius-sm: 0.75rem;
+            --radius-md: 1rem;
+            --radius-lg: 1.5rem;
+            --radius-pill: 9999px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+            --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+            --container-max: 1200px;
+            --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==========================================================================
+           2. Layout Container
+           ========================================================================== */
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        /* ==========================================================================
+           3. Minimal Sticky Header
+           ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+        }
+
+        .header-inner {
+            height: 4.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--color-text-primary);
+        }
+
+        .brand-dot {
+            width: 0.6rem;
+            height: 0.6rem;
+            border-radius: var(--radius-pill);
+            background-color: var(--color-accent);
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--color-text-primary);
+        }
+
+        .header-cta {
+            display: inline-block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            background-color: var(--color-accent);
+            color: #ffffff;
+            padding: 0.55rem 1.25rem;
+            border-radius: var(--radius-pill);
+            transition: var(--transition-smooth);
+        }
+
+        .header-cta:hover {
+            background-color: var(--color-accent-hover);
+            transform: translateY(-1px);
+        }
+
+        /* ==========================================================================
+           4. Full-Width Scenic Hero Banner
+           ========================================================================== */
+        main {
+            flex-grow: 1;
+        }
+
+        .hero-section {
+            padding-top: 2rem;
+            padding-bottom: 3.5rem;
+        }
+
+        .hero-banner {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            min-height: 540px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: #0f172a;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0.88;
+        }
+
+        /* Subtle multi-stop CSS gradient overlay for contrast */
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(15, 23, 42, 0.82) 0%,
+                rgba(15, 23, 42, 0.35) 50%,
+                rgba(15, 23, 42, 0.22) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 42rem;
+            padding: 3rem 1.75rem;
+            color: #ffffff;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.95);
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: var(--radius-pill);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .hero-title {
+            font-size: clamp(2.15rem, 5vw, 3.6rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            margin-bottom: 1.15rem;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.125rem);
+            font-weight: 300;
+            color: #e2e8f0;
+            max-width: 34rem;
+            margin: 0 auto 2rem auto;
+            line-height: 1.65;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            background-color: #ffffff;
+            color: var(--color-text-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: var(--radius-pill);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary:hover {
+            background-color: #f1f5f9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-pill);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.22);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           5. Responsive 3-Column CSS Grid Image Gallery
+           ========================================================================== */
+        .gallery-section {
+            padding-top: 2.5rem;
+            padding-bottom: 4.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2.75rem;
+        }
+
+        .section-title {
+            font-size: 1.85rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--color-text-primary);
+        }
+
+        .section-desc {
+            color: var(--color-text-secondary);
+            font-size: 0.975rem;
+            max-width: 32rem;
+            margin-top: 0.4rem;
+        }
+
+        .gallery-count {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-text-muted);
+        }
+
+        /* 3-Column Responsive Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .photo-card {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .photo-frame {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background-color: #e2e8f0;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Smooth CSS Hover Zoom Transition */
+        .photo-card:hover .photo-frame img {
+            transform: scale(1.06);
+        }
+
+        .photo-caption {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .photo-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .photo-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 0.45rem;
+        }
+
+        .photo-text {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            line-height: 1.55;
+        }
+
+        /* ==========================================================================
+           6. Editorial Quote Banner
+           ========================================================================== */
+        .quote-section {
+            padding-top: 1rem;
+            padding-bottom: 4.5rem;
+        }
+
+        .quote-card {
+            max-width: 52rem;
+            margin: 0 auto;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .quote-text {
+            font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        .quote-author {
+            margin-top: 1.25rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+        }
+
+        /* ==========================================================================
+           7. Clean Minimal Footer
+           ========================================================================== */
+        .site-footer {
+            background-color: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding-top: 2.5rem;
+            padding-bottom: 2.5rem;
+            margin-top: auto;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .footer-copy {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-text-primary);
+        }
+
+        /* ==========================================================================
+           8. Responsive Media Queries (Tablet & Mobile)
+           ========================================================================== */
+        @media (max-width: 960px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .main-nav {
+                display: none;
+            }
+
+            .hero-banner {
+                min-height: 460px;
+                border-radius: var(--radius-md);
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Minimal Sticky Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="brand-logo">
+                <span class="brand-dot" aria-hidden="true"></span>
+                LUMINA
+            </a>
+
+            <nav class="main-nav" aria-label="Primary Navigation">
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#philosophy" class="nav-link">Philosophy</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <a href="#gallery" class="header-cta">Explore</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Full-Width Scenic Hero Banner -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-banner">
+                    <img
+                        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85"
+                        alt="Misty mountain peaks illuminated at dawn"
+                        class="hero-image"
+                    >
+                    <div class="hero-overlay" aria-hidden="true"></div>
+
+                    <div class="hero-content">
+                        <span class="hero-badge">Volume 04 &mdash; Landscapes</span>
+                        <h1 class="hero-title">Stillness in a Moving World</h1>
+                        <p class="hero-subtitle">
+                            A curated visual anthology capturing quiet light, untamed horizons, and architectural geometry from around the globe.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#gallery" class="btn-primary">View Collection</a>
+                            <a href="#philosophy" class="btn-secondary">Our Philosophy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Responsive 3-Column CSS Grid Image Gallery -->
+        <section id="gallery" class="gallery-section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Featured Frames</h2>
+                        <p class="section-desc">
+                            Hover over any frame to inspect subtle details. Each photograph is captured in natural light without digital compositing.
+                        </p>
+                    </div>
+                    <span class="gallery-count">Showing 6 curated works</span>
+                </div>
+
+                <div class="gallery-grid">
+                    <!-- Frame 1 -->
+                    <figure class="photo-card">
+                        <div class="photo-frame">
+                            <img
+                                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"
+                                alt="Yosemite Valley morning reflection"
+                            >
+                        </div>
+                        <figcaption class="photo-caption">
+                            <div class="photo-meta">
+                                <span>California, USA</span>
+                                <span>35mm Film</span>
+                            </div>
+                            <h3 class="photo-title">Mirror of the Valley</h3>
+                            <p class="photo-text">
+                                First light breaking over granite monoliths reflected in calm alpine waters.
+                            </p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Frame 2 -->
+                    <figure class="photo-card">
+                        <div class="photo-frame">
+                            <img
+                                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+                                alt="Serene ocean waves on sandy shore"
+                            >
+                        </div>
+                        <figcaption class="photo-caption">
+                            <div class="photo-meta">
+                                <span>North Shore</span>
+                                <span>Medium Format</span>
+                            </div>
+                            <h3 class="photo-title">Pastel Horizon</h3>
+                            <p class="photo-text">
+                                Gentle turquoise tides meeting untouched white sands during golden hour.
+                            </p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Frame 3 -->
+                    <figure class="photo-card">
+                        <div class="photo-frame">
+                            <img
+                                src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=80"
+                                alt="Fog rolling through evergreen forest"
+                            >
+                        </div>
+                        <figcaption class="photo-caption">
+                            <div class="photo-meta">
+                                <span>Pacific Northwest</span>
+                                <span>Digital Raw</span>
+                            </div>
+                            <h3 class="photo-title">Emerald Canopy</h3>
+                            <p class="photo-text">
+                                Morning mist drifting silently through ancient pine ridges after autumn rain.
+                            </p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Frame 4 -->
+                    <figure class="photo-card">
+                        <div class="photo-frame">
+                            <img
+                                src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80"
+                                alt="Minimalist sunlit architectural interior"
+                            >
+                        </div>
+                        <figcaption class="photo-caption">
+                            <div class="photo-meta">
+                                <span>Copenhagen, DK</span>
+                                <span>Architecture</span>
+                            </div>
+                            <h3 class="photo-title">Quiet Geometry</h3>
+                            <p class="photo-text">
+                                Warm afternoon shadows cast across raw plaster walls and oak furnishings.
+                            </p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Frame 5 -->
+                    <figure class="photo-card">
+                        <div class="photo-frame">
+                            <img
+                                src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80"
+                                alt="Golden sand dunes at sunset"
+                            >
+                        </div>
+                        <figcaption class="photo-caption">
+                            <div class="photo-meta">
+                                <span>Namib Desert</span>
+                                <span>35mm Film</span>
+                            </div>
+                            <h3 class="photo-title">Sculpted by Wind</h3>
+                            <p class="photo-text">
+                                Crisp ridgelines dividing sunlit amber sand from deep twilight shadow.
+                            </p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Frame 6 -->
+                    <figure class="photo-card">
+                        <div class="photo-frame">
+                            <img
+                                src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=900&q=80"
+                                alt="High altitude mountain lake"
+                            >
+                        </div>
+                        <figcaption class="photo-caption">
+                            <div class="photo-meta">
+                                <span>Dolomites, Italy</span>
+                                <span>Medium Format</span>
+                            </div>
+                            <h3 class="photo-title">Alpine Solitude</h3>
+                            <p class="photo-text">
+                                Glacial waters nestled beneath jagged limestone spires at dusk.
+                            </p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy Quote Banner -->
+        <section id="philosophy" class="quote-section">
+            <div class="container">
+                <div class="quote-card">
+                    <blockquote class="quote-text">
+                        &ldquo;Photography is the art of frozen time&mdash;the ability to store emotion and light inside a single, quiet frame.&rdquo;
+                    </blockquote>
+                    <p class="quote-author">&mdash; Lumina Editorial Collective</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Clean Minimal Footer -->
+    <footer id="contact" class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-dot" aria-hidden="true"></span>
+                LUMINA STUDIO
+            </div>
+
+            <p class="footer-copy">
+                &copy; 2026 Lumina Visual Anthology. Built with pure HTML5 &amp; CSS3.
+            </p>
+
+            <div class="footer-links">
+                <a href="#gallery">Archive</a>
+                <a href="#philosophy">Journal</a>
+                <a href="#">Licensing</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
